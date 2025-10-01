@@ -1,0 +1,236 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    background-image: url("hitman1.jpeg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    font-family: 'Creepster', cursive;
+    color: #ff4d4d;
+    transition: background 0.5s ease-in-out;
+}
+
+body.light {
+    background-image: url("hitman_light.jpeg");
+}
+
+#preloader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.loader-bar {
+    width: 0;
+    height: 10px;
+    background: red;
+    box-shadow: 0 0 10px crimson, 0 0 20px darkred;
+    animation: loadBar 3s forwards;
+}
+
+.loader-text {
+    color: red;
+    font-size: 2rem;
+    margin-top: 20px;
+    opacity: 0;
+    animation: textAppear 3s forwards;
+}
+
+@keyframes loadBar {
+    0% { width: 0; }
+    100% { width: 300px; }
+}
+
+@keyframes textAppear {
+    0% { opacity: 0; transform: translateX(-100px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+#preloader.hidden { display: none; }
+
+.main-header {
+    padding: 40px 20px;
+    font-size: clamp(2rem, 5vw, 3rem);
+    text-shadow: 1px 1px 0 #800000, 2px 2px 0 #660000, 4px 4px 2px #4d0000;
+}
+
+hr {
+    border: none;
+    height: 4px;
+    width: 80%;
+    margin: 20px auto;
+    background: linear-gradient(90deg, #ff0000, #990000);
+    box-shadow: 0 0 10px #ff0000, 0 0 20px #ff4d4d;
+    transition: all 0.3s ease-in-out;
+}
+
+hr:hover {
+    height: 6px;
+    background: linear-gradient(90deg, #ff3333, #ff0000, #990000);
+    box-shadow: 0 0 25px #ff0000, 0 0 50px #ff4d4d, 0 0 75px #ff9999, 0 0 100px #ff6666;
+    transform: scaleY(1.2);
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    background: rgba(0,0,0,0.7);
+    padding: 15px 0;
+    position: relative;
+}
+
+.nav-btn {
+    color: #ff4d4d;
+    text-decoration: none;
+    border: 2px solid #ff0000;
+    border-radius: 8px;
+    padding: 8px 20px;
+    box-shadow: 0 0 10px #ff0000, 0 0 20px #ff4d4d;
+    transition: all 0.3s ease-in-out;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.nav-btn:hover {
+    background: rgba(255,0,0,0.6);
+    color: #fff;
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff0000, 0 0 40px #ff4d4d;
+}
+
+.nav-btn.active {
+    background: rgba(255,0,0,0.8);
+    color: #fff;
+    box-shadow: 0 0 20px #ff0000, 0 0 40px #ff4d4d;
+    transform: scale(1.05);
+}
+
+.text-box {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 40px auto;
+    max-width: 90%;
+    box-shadow: 0 0 15px #ff0000;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    line-height: 1.6;
+}
+
+.text-box.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.text-box p {
+    display: inline-block;
+    text-align: justify;
+    word-wrap: break-word;
+    max-width: 800px;
+}
+
+.sub-title {
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: clamp(1.5rem, 4vw, 2rem);
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    transition: all 0.4s ease-in-out;
+    margin: 15px auto;
+    display: block;
+    box-shadow: 0 0 10px #ff0000;
+}
+
+.profile-img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #ff4d4d, 0 0 40px #ff9999;
+}
+
+.game-img {
+    width: 200px;
+    border-radius: 15px;
+    transition: all 0.4s ease-in-out;
+    margin: 15px;
+    box-shadow: 0 0 10px #ff0000;
+}
+
+.game-img:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px #ff4d4d, 0 0 40px #ff9999;
+}
+
+.link-buttons,
+.game-images,
+.language-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dark-btn,
+.video-btn {
+    padding: 12px 30px;
+    font-size: clamp(1rem,2.5vw,1.3rem);
+    color: #fff;
+    background-color: #111;
+    text-decoration: none;
+    border-radius: 10px;
+    border: 2px solid #330000;
+    box-shadow: 0 0 5px #330000, 0 0 10px #330000;
+    transition: all 0.3s ease-in-out;
+}
+
+.dark-btn:hover,
+.video-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ff0000,0 0 40px #990000,0 0 60px #660000;
+}
+
+.lang-icon {
+    width: 80px;
+    transition: all 0.4s ease-in-out, filter 0.6s ease-in-out;
+}
+
+.html-icon:hover {
+    filter: drop-shadow(0 0 40px orange) drop-shadow(0 0 60px #ff9900);
+    transform: scale(1.1);
+}
+
+.css-icon:hover {
+    filter: drop-shadow(0 0 40px #00f) drop-shadow(0 0 60px #0099ff);
+    transform: scale(1.1);
+}
+
+footer {
+    background: rgba(0,0,0,0.7);
+    color: #ff4d4d;
+    padding: 15px;
+    font-size: 11px;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.P90 { color: cadetblue; }
+.P80 { font-size: small; }
+
+/* 
+⚡ Author & Owner: Muhammad Ahmed
+⚡ All styles and design of this website are created and owned by Muhammad Ahmed.
+⚡ © 2025 Muhammad Ahmed. All rights reserved.
+*/
